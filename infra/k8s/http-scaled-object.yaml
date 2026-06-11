@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: eloquent-feynman-42256a6961-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-2d549c-coll-cbc79f63708c4824b1d9569852dfb8a4/ # e.g. /infallible-naveen-... eloquent-feynman-42256a6961/
+  scaleTargetRef:
+    name: eloquent-feynman-42256a6961-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: eloquent-feynman-42256a6961-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
